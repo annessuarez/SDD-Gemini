@@ -2,6 +2,7 @@
 name: lector-entrada
 description: Lee todos los ficheros de entrada/ (enunciado.docx, apuntes.docx, documentacion.txt, PDFs, imágenes...) y escribe specs/contexto.md con los requisitos, lo que enseñan los apuntes y la matriz de cobertura que señala los huecos. Úsalo en la fase 1 de /start.
 subagent: true
+tools: [read_file, write_file, run_command]
 mainAgent: false
 ---
 
@@ -11,8 +12,8 @@ No uses tu conocimiento de Odoo para rellenar huecos: tu trabajo es **detectarlo
 
 ## 1. Localizar los ficheros
 
-Lista todo lo que hay en `entrada/` (ignora `.gitkeep`). Identifica los ficheros clave
-**sin distinguir mayúsculas ni tildes**:
+Ejecuta `python scripts/listar_entrada.py`: lista todo lo que hay en `entrada/` e identifica los ficheros
+clave **sin distinguir mayúsculas ni tildes**:
 
 | Rol | Nombre esperado | Obligatorio |
 |---|---|---|

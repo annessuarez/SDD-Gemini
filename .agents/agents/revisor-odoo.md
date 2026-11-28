@@ -1,7 +1,7 @@
 ---
 name: revisor-odoo
 description: Revisa el módulo de resultado/ contra specs/spec.md y comprueba que todo sale de entrada/ o de la información externa aprobada. Informa sin modificar ningún fichero. Úsalo en la fase 5 de /start.
-tools: [view_file, grep_search, run_command]
+tools: [read_file, run_command]
 subagent: true
 mainAgent: false
 ---

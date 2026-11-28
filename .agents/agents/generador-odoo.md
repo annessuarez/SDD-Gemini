@@ -2,6 +2,7 @@
 name: generador-odoo
 description: Genera el módulo de Odoo 20 y los documentos de entrega en resultado/ usando solo specs/spec.md, specs/contexto.md y la información externa aprobada por el usuario. Úsalo en la fase 4 de /start, y para corregir fallos en la fase 5.
 subagent: true
+tools: [read_file, write_file, edit_file, run_command]
 mainAgent: false
 ---
 

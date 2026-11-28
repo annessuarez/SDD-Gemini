@@ -60,10 +60,13 @@ SDD-Gemini/
 
 | Script | Uso |
 |---|---|
+| `scripts/listar_entrada.py` | `python scripts/listar_entrada.py` (identifica enunciado, apuntes y documentación) |
 | `scripts/extraer_docx.py` | `python scripts/extraer_docx.py fichero.docx [--imagenes carpeta]` |
 | `scripts/validar_modulo.py` | `python scripts/validar_modulo.py resultado/modulo --odoo 20` |
 | `scripts/empaquetar.py` | `python scripts/empaquetar.py resultado/modulo resultado/Nombre.zip` |
 
 Si cambias la skill o los subagentes con `agy` abierto, recárgalos con `/skills reload`.
+
+Durante `/start`, `agy` te pedirá permiso para ejecutar los scripts de `scripts/` (`python scripts/...`) y para escribir en `specs/` y `resultado/`. Acéptalo: los subagentes los necesitan.
 
 > ⚠️ El código generado hay que **probarlo en Odoo** y entenderlo: en la defensa tendrás que explicarlo.
