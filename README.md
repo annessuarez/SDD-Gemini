@@ -7,29 +7,102 @@ genera un **módulo de Odoo 20** con los documentos de entrega.
 > **Solo usa lo que hay en `entrada/`.** Si el enunciado pide algo que los apuntes no explican, te enseña
 > lo que propone añadir de fuera y no lo usa hasta que lo apruebes.
 
-## Requisitos
+## Guía rápida para empezar (usuario nuevo)
 
-- Antigravity CLI (`agy`). En Windows (PowerShell):
+Los comandos son para **Windows (PowerShell)**. Solo hay que hacer los pasos 1 a 3 la primera vez.
+
+### 1. Instala lo necesario
+
+- **Python 3.8 o superior.** Para comprobar si ya lo tienes:
+  ```powershell
+  python --version
+  ```
+  Si no lo reconoce, instálalo desde [python.org](https://www.python.org/downloads/) y marca **«Add python.exe to PATH»** durante la instalación.
+- **Git.** Para comprobarlo: `git --version`. Si no lo tienes, instálalo desde [git-scm.com](https://git-scm.com/download/win).
+- **Antigravity CLI (`agy`):**
   ```powershell
   irm https://antigravity.google/cli/install.ps1 | iex
   ```
-- Python 3.8 o superior (sin librerías extra)
 
-## Cómo se usa
+> ⚠️ **Cierra la ventana de PowerShell y abre una nueva** después de instalar. Si no, aparecerá
+> *«agy : El término 'agy' no se reconoce…»*, porque la ventana antigua todavía no ve la instalación.
 
-1. Clona el repositorio:
-   ```bash
-   git clone https://github.com/annessuarez/SDD-Gemini.git
-   cd SDD-Gemini
-   ```
-2. Copia en `entrada/`:
-   - `enunciado.docx`: qué hay que hacer. Obligatorio.
-   - `apuntes.docx`: cómo se ha explicado en clase. Obligatorio.
-   - `documentacion.txt`: el formato de Odoo 20. Opcional.
-   - Cualquier material extra: PDF, PNG, JPG, DOCX, TXT…
-3. Abre `agy` en la carpeta y escribe **`/start`**.
-4. Responde a las preguntas de cada ronda y confirma la especificación.
-5. Recoge el resultado en `resultado/`.
+### 2. Descarga el repositorio
+
+```powershell
+git clone https://github.com/annessuarez/SDD-Gemini.git
+```
+```powershell
+cd SDD-Gemini
+```
+
+(También puedes descargarlo como ZIP desde GitHub, botón **Code → Download ZIP**, y descomprimirlo.)
+
+### 3. Inicia sesión en Antigravity
+
+```powershell
+agy
+```
+
+La primera vez te pedirá **iniciar sesión con tu cuenta de Google** en el navegador. Cuando termines,
+verás el logotipo de Antigravity con tu cuenta y la carpeta del proyecto. Si aparece un aviso amarillo
+(novedades, modelos nuevos…), ciérralo con **`Esc`**.
+
+### 4. Prepara la práctica
+
+Copia tus ficheros en la carpeta **`entrada/`**:
+
+| Fichero | ¿Obligatorio? | Para qué |
+|---|---|---|
+| `enunciado.docx` | Sí | Qué hay que hacer |
+| `apuntes.docx` | Sí | Cómo se ha explicado en clase |
+| `documentacion.txt` | No | Formato técnico de Odoo 20 |
+| Cualquier otro (PDF, PNG, JPG, DOCX, TXT…) | No | Material de apoyo: capturas, diagramas, ejemplos |
+
+Los nombres pueden ir en mayúsculas o con tilde (`Enunciado.docx`, `documentación.txt`).
+Estos ficheros **no se suben a GitHub**.
+
+### 5. Lanza el orquestador
+
+Abre `agy` en la carpeta del repositorio, escribe **`/start`** y pulsa Enter.
+
+Abajo a la derecha se ve el modo de trabajo; con **`Shift+Tab`** se cambia. Usa **`auto`**: aprueba solo las ediciones y los
+comandos seguros. Si te pide permiso para ejecutar `python scripts/...` o para escribir en `specs/` o `resultado/`,
+**acéptalo**: el orquestador lo necesita.
+
+### 6. Responde a las preguntas
+
+El orquestador te hará preguntas **por rondas**, y en cada una se para a esperar tu respuesta.
+Contesta con el número de la pregunta y la letra de la opción:
+
+```
+1a, 2b, 3: quiero que la referencia se genere automáticamente
+```
+
+- La opción **(Recomendado)** es la que sale de tus apuntes.
+- Lo marcado como **[EXTERNO]** es información que **no está en tus ficheros**. Léelo bien antes de aprobarlo:
+  si no lo apruebas, no se usa.
+- Al final te enseñará la especificación completa (`specs/spec.md`). **No se genera código hasta que la confirmes.**
+
+### 7. Recoge el resultado
+
+Todo queda en **`resultado/`**: el módulo, los documentos que hayas pedido y el zip.
+Después:
+1. Copia la carpeta del módulo a los addons de tu Odoo 20 y reinicia Odoo.
+2. Activa el modo desarrollador y actualiza la lista de aplicaciones.
+3. Instala el módulo y haz las pruebas del enunciado.
+4. Rellena la columna «Resultado obtenido» de `PRUEBAS.md`.
+
+### ¿Algo no funciona?
+
+| Problema | Solución |
+|---|---|
+| `agy` no se reconoce | Cierra PowerShell y abre una ventana nueva. Si sigue igual, vuelve a ejecutar el instalador |
+| `python` no se reconoce | Reinstala Python marcando «Add python.exe to PATH» y abre una ventana nueva |
+| `/start` no aparece al escribir `/` | Comprueba que estás dentro de la carpeta `SDD-Gemini` y escribe `/skills reload` |
+| Dice que falta `enunciado.docx` o `apuntes.docx` | Revisa que estén directamente en `entrada/` y que sean `.docx` |
+| Quiero empezar de cero | Vacía `specs/` y `resultado/` (deja los `.gitkeep`) y vuelve a lanzar `/start` |
+| Quiero cambiar alguna respuesta | Lanza `/start` otra vez y elige «cambiar algunas respuestas» |
 
 ## Qué hace `/start`
 
@@ -53,7 +126,7 @@ SDD-Gemini/
 ├── entrada/                     # tus ficheros (no se suben al repositorio)
 ├── specs/                       # contexto.md y spec.md
 ├── resultado/                   # módulo y documentos generados
-└── scripts/                     # extraer_docx, validar_modulo, empaquetar
+└── scripts/                     # listar_entrada, extraer_docx, validar_modulo, empaquetar
 ```
 
 ## Scripts
@@ -66,7 +139,5 @@ SDD-Gemini/
 | `scripts/empaquetar.py` | `python scripts/empaquetar.py resultado/modulo resultado/Nombre.zip` |
 
 Si cambias la skill o los subagentes con `agy` abierto, recárgalos con `/skills reload`.
-
-Durante `/start`, `agy` te pedirá permiso para ejecutar los scripts de `scripts/` (`python scripts/...`) y para escribir en `specs/` y `resultado/`. Acéptalo: los subagentes los necesitan.
 
 > ⚠️ El código generado hay que **probarlo en Odoo** y entenderlo: en la defensa tendrás que explicarlo.
