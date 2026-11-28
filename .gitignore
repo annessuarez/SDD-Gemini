@@ -1,0 +1,13 @@
+# Sistema
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# Contenido de cada usuario: no se sube al repositorio (solo la carpeta vacía)
+entrada/*
+!entrada/.gitkeep
+specs/*
+!specs/.gitkeep
+resultado/*
+!resultado/.gitkeep
