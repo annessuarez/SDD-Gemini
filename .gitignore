@@ -11,3 +11,7 @@ specs/*
 !specs/.gitkeep
 resultado/*
 !resultado/.gitkeep
+
+# Extensión de VS Code
+vscode-sdd/node_modules/
+vscode-sdd/*.vsix

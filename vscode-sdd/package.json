@@ -1,0 +1,74 @@
+{
+  "name": "sdd-odoo",
+  "displayName": "SDD Odoo 20",
+  "description": "Barra lateral para usar el orquestador SDD-Gemini (/start) con Antigravity CLI: fases, botones y rondas de preguntas como formularios.",
+  "version": "0.1.0",
+  "publisher": "sdd-gemini",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "workspaceContains:.agents/skills/start/SKILL.md"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "sddOdoo",
+          "title": "SDD Odoo 20",
+          "icon": "media/icono.svg"
+        }
+      ]
+    },
+    "views": {
+      "sddOdoo": [
+        {
+          "type": "webview",
+          "id": "sddOdoo.panel",
+          "name": "Orquestador"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "sddOdoo.iniciar",
+        "title": "SDD: Iniciar /start en agy"
+      },
+      {
+        "command": "sddOdoo.validar",
+        "title": "SDD: Validar módulo"
+      }
+    ],
+    "configuration": {
+      "title": "SDD Odoo 20",
+      "properties": {
+        "sddOdoo.comandoAgy": {
+          "type": "string",
+          "default": "agy",
+          "description": "Comando que abre Antigravity CLI en la terminal."
+        },
+        "sddOdoo.esperaStartMs": {
+          "type": "number",
+          "default": 4000,
+          "description": "Milisegundos que se espera tras abrir agy antes de escribir /start."
+        },
+        "sddOdoo.comandoPython": {
+          "type": "string",
+          "default": "python",
+          "description": "Comando de Python para ejecutar scripts/validar_modulo.py."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.2.0"
+  }
+}

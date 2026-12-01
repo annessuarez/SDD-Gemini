@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<!-- Vista previa del panel fuera de VS Code, con un tema oscuro simulado. -->
+<style>
+:root{--vscode-foreground:#cccccc;--vscode-font-family:"Segoe UI",sans-serif;--vscode-font-size:13px;--vscode-descriptionForeground:#9d9d9d;
+--vscode-button-background:#0078d4;--vscode-button-foreground:#fff;--vscode-button-hoverBackground:#026ec1;--vscode-button-secondaryBackground:#313131;
+--vscode-button-secondaryForeground:#ccc;--vscode-button-secondaryHoverBackground:#3c3c3c;--vscode-focusBorder:#0078d4;--vscode-panel-border:#2b2b2b;
+--vscode-sideBar-background:#181818;--vscode-editor-background:#1f1f1f;--vscode-badge-background:#616161;--vscode-badge-foreground:#f8f8f8;
+--vscode-list-hoverBackground:#2a2d2e;--vscode-list-activeSelectionBackground:#04395e;--vscode-list-activeSelectionForeground:#fff;
+--vscode-editorWarning-foreground:#cca700;--vscode-editorError-foreground:#f85149;--vscode-textLink-foreground:#4daafc;--vscode-textCodeBlock-background:#2b2b2b;
+--vscode-input-background:#313131;--vscode-input-foreground:#ccc;--vscode-input-border:#3c3c3c;--vscode-editor-font-family:Consolas,monospace}
+body{background:#181818;width:300px}
+</style>
+<link rel="stylesheet" href="../media/panel.css"></head>
+<body><div id="app"></div>
+<script>
+window.enviados=[];
+window.acquireVsCodeApi=()=>({postMessage:m=>{window.enviados.push(m);if(m.tipo==='listo')setTimeout(()=>window.postMessage({tipo:'estado',estado:ESTADO},'*'))},getState:()=>null,setState:()=>{}});
+const ESTADO={fase:2,detalle:'Fase 2/6 — Preguntas, ronda 4: huecos',terminado:false,inferido:false,entrada:{enunciado:true,apuntes:false},
+ronda:{id:'r4',numero:4,tema:'Huecos',preguntas:[
+{num:'1',texto:'H-01 (RF-09) El enunciado pide un filtro de libros nuevos, pero los apuntes no explican filtros.',otra:true,opciones:[
+{letra:'a',texto:'Usar esta propuesta',recomendada:true,externo:true,codigo:'<filter name="nuevos" domain="[(\'state\',\'=\',\'new\')]"/>'},
+{letra:'b',texto:'Resolverlo solo con los apuntes: agrupar por estado',fuente:'apuntes §4'},
+{letra:'c',texto:'Dejarlo fuera y anotarlo como pendiente'}]},
+{num:'2',texto:'¿Qué licencia?',opciones:[{letra:'a',texto:'LGPL-3',recomendada:true,fuente:'apuntes §1'},{letra:'b',texto:'AGPL-3'}]}]}};
+</script>
+<script src="../media/panel.js"></script></body></html>

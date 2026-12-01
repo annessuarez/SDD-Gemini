@@ -48,6 +48,54 @@ Responde, por ejemplo: «1a, 2b, 3: <tu texto>».
 
 ---
 
+## Estado para el panel de VS Code (`specs/estado.json`)
+
+El usuario puede usar la extensión **SDD Odoo 20** de VS Code (carpeta `vscode-sdd/`), que lee este
+fichero para pintar las fases y mostrar cada ronda como formulario. Mantenlo siempre al día:
+
+- **Al empezar cada fase**, escribe `fase` (0-6) y `detalle` (la misma línea que dices en el chat).
+- **Cada vez que hagas una pregunta** (cualquier ronda, también la de la fase 0, la confirmación de la
+  spec o los huecos de las fases 4 y 5), escribe la ronda en `ronda` **antes** de parar a esperar.
+  Las preguntas tienen que ser **las mismas** que escribes en el chat.
+- **Al recibir la respuesta**, pon `"ronda": null`.
+- Al terminar la fase 6, pon `"terminado": true`.
+
+```json
+{
+  "fase": 2,
+  "detalle": "Fase 2/6 — Preguntas, ronda 4: huecos",
+  "terminado": false,
+  "ronda": {
+    "id": "r4-huecos-1",
+    "numero": 4,
+    "tema": "Huecos",
+    "intro": "Texto opcional antes de las preguntas",
+    "preguntas": [
+      {
+        "num": "1",
+        "texto": "H-01 (RF-09) El enunciado pide <X>, pero los apuntes no explican <Y>.",
+        "contexto": "Explicación opcional",
+        "otra": true,
+        "opciones": [
+          { "letra": "a", "texto": "Usar esta propuesta", "fuente": "", "recomendada": true, "externo": true,
+            "codigo": "<filter name=\"nuevos\" domain=\"[('state','=','new')]\"/>" },
+          { "letra": "b", "texto": "Resolverlo solo con los apuntes: ...", "fuente": "apuntes §4" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+- `id`: único para cada ronda (si repreguntas, usa otro id).
+- `num`: el número que el usuario pone en la respuesta («1a, 2b»).
+- `otra`: `true` si se puede contestar con texto libre (la opción «Otra: escríbela»). **No** la incluyas
+  además como opción con letra: el panel añade el campo de texto él solo.
+- `externo: true` en las opciones marcadas **[EXTERNO]**; `codigo` para el fragmento exacto que se añadiría.
+- El panel envía la respuesta en el formato de siempre: `1a, 2b, 3: texto libre`.
+
+---
+
 ## Fase 0 — Estado
 
 - Si `entrada/` está vacía: pide al usuario que copie ahí `enunciado.docx`, `apuntes.docx`,

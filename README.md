@@ -70,6 +70,21 @@ Abajo a la derecha se ve el modo de trabajo; con **`Shift+Tab`** se cambia. Usa 
 comandos seguros. Si te pide permiso para ejecutar `python scripts/...` o para escribir en `specs/` o `resultado/`,
 **acéptalo**: el orquestador lo necesita.
 
+### 5 bis. (Opcional) Usarlo desde VS Code con la barra lateral
+
+En `vscode-sdd/` hay una extensión de VS Code que muestra las fases y convierte cada ronda de preguntas en
+un formulario. Para instalarla (necesitas [Node.js](https://nodejs.org)):
+
+```powershell
+cd vscode-sdd
+npm install
+npm run package
+code --install-extension sdd-odoo-0.1.0.vsix
+```
+
+Abre la carpeta del repositorio en VS Code, pulsa el icono **SDD Odoo 20** de la barra de actividad y usa
+**▶ Iniciar /start**. Cuando agy pregunte, marca las opciones en el panel y pulsa **Enviar ronda**.
+
 ### 6. Responde a las preguntas
 
 El orquestador te hará preguntas **por rondas**, y en cada una se para a esperar tu respuesta.
